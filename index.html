@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rishabh Jha · Resume</title>
+<meta name="description" content="Rishabh Jha, Backend & ML Systems Engineer. Browse projects, skills and credentials in a streaming-style resume.">
+<meta name="theme-color" content="#141414">
+<style>
+:root{color-scheme:dark;--bg:#141414;--red:#e50914;--card:#1f1f1f;--txt:#fff;--mut:#a3a3a3;--soft:#d2d2d2;--sans:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 var(--sans);overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}a{color:inherit}
+/* profile picker */
+#who{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;transition:opacity .5s}
+#who.off{opacity:0;pointer-events:none}#who h1{font-size:clamp(28px,5vw,52px);font-weight:500;margin:0}
+.profiles{display:flex;gap:clamp(14px,3vw,32px);flex-wrap:wrap;justify-content:center;padding:0 16px}
+.prof{width:clamp(96px,16vw,150px);text-align:center;color:var(--mut)}
+.prof i{display:block;aspect-ratio:1;border-radius:6px;border:3px solid transparent;display:grid;place-items:center;font:700 clamp(32px,6vw,56px)/1 var(--sans);font-style:normal;margin-bottom:10px}
+.prof:hover,.prof:focus-visible{color:#fff;outline:0}.prof:hover i,.prof:focus-visible i{border-color:#fff}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:26px;padding:16px 4%;background:linear-gradient(#000c,transparent);transition:background .3s}
+nav.solid{background:var(--bg)}.logo{color:var(--red);font:900 clamp(20px,3vw,30px) var(--sans);letter-spacing:.04em}
+nav a{text-decoration:none;font-size:14px;color:var(--soft)}nav a:hover{color:#fff}nav .sp{flex:1}
+#me{width:34px;height:34px;border-radius:4px;display:grid;place-items:center;font-weight:700}
+/* hero */
+.hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;padding:0 4% 11vh;background:radial-gradient(1000px 520px at 78% 18%,#e5091440,transparent 62%),radial-gradient(700px 500px at 20% 90%,#2dd4bf14,transparent 60%),linear-gradient(#0000 60%,var(--bg)),#0b0b0b;overflow:hidden}
+.hero::before{content:"RJ";position:absolute;right:4%;top:14%;font:900 clamp(200px,34vw,520px)/1 var(--sans);color:#ffffff08;letter-spacing:-.05em}
+.spike{position:absolute;left:0;right:0;bottom:16%;width:100%;height:90px;opacity:.5}
+.spike path{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:2600;stroke-dashoffset:2600;animation:d 3s .4s ease forwards}@keyframes d{to{stroke-dashoffset:0}}
+.hc{position:relative;max-width:640px}.badge{font-weight:700;letter-spacing:.2em;font-size:13px;color:var(--red);margin-bottom:10px}
+.hc h1{font-size:clamp(46px,9vw,104px);line-height:.95;margin:0 0 14px;letter-spacing:-.03em}
+.meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--soft);font-size:15px;margin-bottom:14px}.meta b{color:#46d369}.meta span.x{border:1px solid #fff6;padding:0 6px;font-size:12px}
+.hc p{font-size:clamp(16px,1.6vw,20px);color:#e5e5e5;margin:0 0 24px;max-width:560px;text-shadow:0 2px 6px #000}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 26px;border-radius:5px;font-weight:700;font-size:clamp(15px,1.6vw,19px);text-decoration:none;margin:0 10px 10px 0;transition:.2s}
+.btn.w{background:#fff;color:#000}.btn.w:hover{background:#ffffffbf}.btn.g{background:#6d6d6eb3}.btn.g:hover{background:#6d6d6e66}
+/* rows */
+main{position:relative;margin-top:-9vh;z-index:2;padding-bottom:40px}
+.row{margin:0 0 2.4vw}.row h2{font-size:clamp(17px,1.8vw,24px);font-weight:700;margin:0 4% 10px}
+.rw{position:relative}.rail{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding:14px 4% 26px;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.arr{position:absolute;top:14px;bottom:26px;width:4%;z-index:3;background:#000a;font-size:34px;opacity:0;transition:.2s}.rw:hover .arr{opacity:1}.arr.l{left:0}.arr.r{right:0}.arr:hover{background:#000d}
+.card{flex:0 0 clamp(210px,23vw,320px);scroll-snap-align:start;text-align:left;border-radius:6px;overflow:hidden;background:var(--card);transition:transform .3s,box-shadow .3s;position:relative}
+.card:hover,.card:focus-visible{transform:scale(1.07);z-index:4;box-shadow:0 12px 36px #000c;outline:0}
+.art{aspect-ratio:16/9;display:flex;align-items:flex-end;padding:12px 14px;background:var(--g);position:relative;overflow:hidden}
+.art::after{content:attr(data-i);position:absolute;right:-4px;top:-18px;font:900 120px/1 var(--sans);color:#ffffff1c}
+.art b{font-size:clamp(20px,2.2vw,28px);letter-spacing:-.02em;text-shadow:0 2px 8px #0008;position:relative;z-index:1}
+.info{padding:10px 14px 14px}.info small{display:block;color:var(--mut);font-size:12px}.info .mt{font-size:12px;color:#46d369;font-weight:700;margin-bottom:4px}
+.bar{height:3px;background:#ffffff30;margin-top:10px}.bar i{display:block;height:100%;background:var(--red)}
+.top{flex:0 0 clamp(190px,21vw,270px);display:flex;align-items:center;background:none;overflow:visible}.top:hover{box-shadow:none}
+.top .n{font:900 clamp(110px,14vw,190px)/.8 var(--sans);color:#141414;-webkit-text-stroke:3px #595959;margin-right:-14px;letter-spacing:-.08em}
+.top .b{background:var(--card);border-radius:6px;padding:18px 16px;min-width:120px;min-height:130px;display:flex;align-items:flex-end;font-weight:700;font-size:clamp(16px,1.6vw,21px);position:relative;z-index:1}
+.ep{padding:16px}.ep h3{margin:0 0 6px;font-size:18px}.ep p{margin:0;color:var(--mut);font-size:14px}.ep .mt{color:#46d369;font-size:12px;font-weight:700;margin-bottom:6px}
+/* modal */
+#md{position:fixed;inset:0;z-index:60;background:#000b;display:none;overflow-y:auto;padding:4vh 16px}#md.on{display:block}
+.sheet{max-width:860px;margin:0 auto;background:#181818;border-radius:10px;overflow:hidden;box-shadow:0 20px 80px #000;animation:up .35s ease}@keyframes up{from{transform:translateY(30px);opacity:0}}
+.mh{aspect-ratio:21/9;min-height:190px;background:var(--g);display:flex;align-items:flex-end;padding:26px 30px;position:relative}.mh h2{margin:0;font-size:clamp(32px,6vw,58px);letter-spacing:-.03em;text-shadow:0 3px 12px #000a}
+.mh::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#181818)}.mh>*{position:relative;z-index:1}
+.x{position:absolute;right:14px;top:14px;z-index:3;width:38px;height:38px;border-radius:50%;background:#181818;font-size:20px}
+.mb{padding:6px 30px 32px;display:grid;grid-template-columns:2fr 1fr;gap:26px}.mb p{margin:0 0 14px;color:#e5e5e5}.mb ul{margin:0;padding-left:18px;color:var(--soft)}.mb li{margin-bottom:8px}
+.cond{font-size:13px;color:var(--mut);border-left:3px solid var(--red);padding-left:10px}
+.side small{color:var(--mut)}.side div{margin-bottom:14px;font-size:14px}.pill{display:inline-block;background:#2b2b2b;border-radius:999px;padding:3px 11px;margin:3px 3px 0 0;font-size:12px}
+.pill.m{background:#e5091433;color:#fff}.lk{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+footer{padding:30px 4% 50px;color:var(--mut);font-size:13px;text-align:center}
+@media(max-width:700px){nav a.h{display:none}.mb{grid-template-columns:1fr}.arr{display:none}.hero{min-height:80vh}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spike path{animation:none;stroke-dashoffset:0}.card,.sheet,#who{transition:none;animation:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="who"><h1>Who's watching?</h1><div class="profiles" id="pf"></div></div>
+
+<nav id="nv"><span class="logo">RISHABH</span><a class="h" href="#r-orig">Originals</a><a class="h" href="#r-top">Skills</a><a class="h" href="#r-edu">Credentials</a><a class="h" href="#r-list">My List</a><span class="sp"></span><button id="me" aria-label="Switch profile" title="Switch profile"></button></nav>
+
+<header class="hero">
+  <svg class="spike" viewBox="0 0 1600 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 62 L110 56 L220 60 L330 52 L440 58 L550 54 L660 60 L770 55 L880 59 L990 53 L1090 58 L1140 8 L1160 66 L1220 56 L1330 60 L1440 54 L1600 58"/></svg>
+  <div class="hc">
+    <div class="badge" id="gr">A SYSTEMS ENGINEERING ORIGINAL</div>
+    <h1>Rishabh Jha</h1>
+    <div class="meta"><b>Open to Summer 2027</b><span>2028</span><span class="x">B.Tech CSE</span><span>CGPA 8.0</span><span>Delhi NCR</span></div>
+    <p>Backend &amp; ML systems engineer building low-latency, observable services in Go, Rust, Python and C++. ML in the serving path, under a timeout budget, evaluated against a baseline.</p>
+    <button class="btn w" id="play">&#9654; Play Resume</button><button class="btn g" id="info">&#9432; More Info</button><a class="btn g" href="Rishabh_Jha_Resume.pdf" download>&#8681; Download PDF</a>
+  </div>
+</header>
+
+<main id="rows"></main>
+<footer>Rishabh Jha &middot; rrishabh2815@gmail.com &middot; An independent portfolio in a streaming-style layout, not affiliated with any streaming service.</footer>
+<div id="md" role="dialog" aria-modal="true" aria-label="Details"></div>
+
+<script>
+// ---- single source of truth: edit this to update the site ----
+const G = ["linear-gradient(135deg,#7f0b12,#2b0508 70%)","linear-gradient(135deg,#0b5f63,#06191f 70%)","linear-gradient(135deg,#6b4a06,#1d1402 70%)","linear-gradient(135deg,#34236b,#0d0a1f 70%)","linear-gradient(135deg,#0b3b6b,#06121f 70%)","linear-gradient(135deg,#5a1a4a,#1a0614 70%)"];
+const D = {
+  orig:[
+    {t:"Vigil",tag:"Rust · Time-series · Online ML",mt:"2026 · Flagship",desc:"A single-binary time-series engine: HTTP ingest into Gorilla-compressed chunks behind a crash-safe write-ahead log, with an online anomaly detector scoring every point as it arrives.",
+     cond:"Measured on 1 vCPU over loopback, shared with the load generator. Detector scored on held-out synthetic data.",
+     m:["1.50M points/s","F1 0.985 vs 0.74 baseline","p99 6.7 ms","12/12 mutants caught"],stack:["Rust","Axum","WAL","Prometheus","Grafana","Docker","Fly.io"],
+     notes:["Shard-per-core actors, no locks on the data path; bounded queues shed load with HTTP 429.","A failed fsync is never retried: the shard goes read-only and /readyz turns red.","A streaming isolation forest was benchmarked and rejected; the write-up is in the repo.","40 SIGKILLs mid-request lost none of 525,000 acknowledged points.","Limits: single node, no replication; detection measured on synthetic data."],
+     links:[["GitHub","https://github.com/Rishabh2815/Vigil"],["Live demo","https://vigil-akeghw.fly.dev/"]]},
+    {t:"TraceBack",tag:"Python · FastAPI · PostgreSQL",mt:"2026 · Flagship",desc:"An incident investigator that detects error and latency spikes, correlates them with deployments, retrieves runbook guidance and writes evidence-linked reports.",
+     cond:"Synthetic local traffic on one Docker host, 3-service topology. Not a production capacity claim.",
+     m:["120/120 healthy checkouts","81.62 req/s","384 events"],stack:["Python","FastAPI","PostgreSQL","Docker Compose","Vercel"],
+     notes:["Telemetry and its analysis job commit in one transaction; the API returns 202.","A separate worker claims jobs with leases, retries with backoff and reclaims work after a crash (at-least-once, duplicate-safe).","Deterministic by default; an optional OpenAI-compatible mode falls back on failure.","Limits: the labelled evaluation is a single-case smoke test."],
+     links:[["GitHub","https://github.com/Rishabh2815/TraceBack"],["Live demo","https://traceback-snowy.vercel.app"]]},
+    {t:"Sentinel",tag:"Go · Redis · scikit-learn",mt:"Nov 2025 · Flagship",desc:"A Go reverse-proxy API gateway with atomic Redis sliding-window rate limiting and an ML bot-scoring service that adjusts each client's limit in real time.",
+     cond:"k6 on Docker Compose, single machine. The 99.17% measures rate-limit enforcement on a 12,001-request flood, not ML accuracy.",
+     m:["p95 15.19 ms at 50 VUs","99.17% flood rejected","150 ms scorer timeout"],stack:["Go","Redis (Lua)","FastAPI","scikit-learn","k6","Prometheus","Grafana"],
+     notes:["The limiter runs as one Redis script, so counts stay correct under concurrent requests.","The scorer is a bounded dependency: if it is slow or down the gateway fails open and only detection degrades."],
+     links:[["GitHub","https://github.com/Rishabh2815/Sentinel"],["Walkthrough","https://claude.ai/artifact/EDrtFbWJKgm3MxGxrhPRxM"]]}],
+  cont:[
+    {t:"RakshaGrid",tag:"Go · Redis · React PWA",mt:"Aug 2026 – Present",p:70,desc:"Verified hyperlocal SOS dispatch: Redis geospatial matching with auto-escalation, WebSocket alerts, JWT, multi-tenant PostgreSQL with an append-only audit trail, and an offline-first PWA.",m:["Grand Finale, Yantrika 1.0"],stack:["Go","Redis","PostgreSQL","WebSocket","React PWA","Vercel"],notes:["Still in progress."],links:[["GitHub","https://github.com/Rishabh2815/RakshaGrid"],["Live demo","https://rakshagrid-six.vercel.app"]]},
+    {t:"WireSpectra",tag:"C++ · PCAP · TLS",mt:"2026",desc:"Multi-threaded deep packet inspection engine: PCAP parsing, 5-tuple flow table, TLS SNI extraction, per-flow blocking, and hash-based flow affinity across worker threads.",m:[],stack:["C++","PCAP","TCP/IP","TLS","CMake"],notes:["Load-balancer threads feed fast-path workers over thread-safe queues so every packet of a flow reaches the same worker."],links:[["GitHub","https://github.com/Rishabh2815/WireSpectra"]]},
+    {t:"AWS Disaster Recovery",tag:"Terraform · AWS",mt:"Simulated",desc:"Warm-standby multi-region design in modular Terraform with RDS cross-region replicas and Route 53 failover.",cond:"135 s RTO and ~1 s RPO come from local Docker/Lambda failover simulations, not a live AWS deployment.",m:[],stack:["Terraform","AWS","RDS","Route 53","Docker"],notes:[],links:[["GitHub","https://github.com/Rishabh2815/AWS-Disaster-Recovery-Simulations."]]}],
+  top:[["Go","Sentinel gateway; RakshaGrid backend."],["Rust","Vigil: WAL, shard-per-core actors, online detectors."],["Python","TraceBack, Sentinel's scoring service."],["C++","WireSpectra; 200+ DSA problems."],["PostgreSQL","TraceBack job queue; RakshaGrid multi-tenant schema."],["Redis","Atomic Lua rate limiting; geospatial dispatch."],["Docker","Every project runs from Compose."],["Prometheus & Grafana","Vigil, Sentinel and TraceBack observability."],["k6 Load Testing","Sentinel and TraceBack benchmarks."],["Terraform & AWS","Multi-region DR design."]],
+  edu:[
+    {t:"B.Tech, Computer Science",mt:"Expected 2028 · CGPA 8.0/10",d:"ADGIPS, affiliated with GGSIPU. DSA, OOP, DBMS, Operating Systems, Computer Networks, System Design."},
+    {t:"Yantrika 1.0 Grand Finale",mt:"Award",d:"RakshaGrid selected, organized by the Faculty of Technology, University of Delhi."},
+    {t:"Striver's SDE Sheet",mt:"Completed",d:"C++ solutions on GitHub; 200+ LeetCode problems solved."},
+    {t:"AWS Cloud Practitioner Essentials",mt:"Course",d:"Cloud fundamentals course completed."}],
+  list:[["GitHub","https://github.com/Rishabh2815","@Rishabh2815"],["LinkedIn","https://www.linkedin.com/in/rrishabh2815","Connect"],["Email","mailto:rrishabh2815@gmail.com","rrishabh2815@gmail.com"],["Resume PDF","Rishabh_Jha_Resume.pdf","Download"]]
+};
+const PROF = {Recruiter:{c:"#e50914",o:["orig","edu","top","cont","list"],g:"WATCHING AS RECRUITER"},Engineer:{c:"#2dd4bf",o:["orig","cont","top","edu","list"],g:"WATCHING AS ENGINEER"},"Hiring Manager":{c:"#fbbf24",o:["orig","top","edu","cont","list"],g:"WATCHING AS HIRING MANAGER"}};
+const TITLES = {orig:"Originals: Flagship Systems",cont:"Continue Watching",top:"Top 10 Skills in Rishabh's Stack",edu:"Credentials & Achievements",list:"My List"};
+const $ = s => document.querySelector(s);
+const e = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const href = u => `href="${e(u)}" ${/^https?:/.test(u) ? 'target="_blank" rel="noopener"' : ""}`;
+const poster = (p, i, k) => `<button class="card" data-k="${k}" data-i="${i}"><div class="art" style="--g:${G[i % G.length]}" data-i="${i + 1}"><b>${e(p.t)}</b></div><div class="info"><div class="mt">${e(p.mt)}</div><small>${e(p.tag)}</small>${p.p ? `<div class="bar" title="In progress"><i style="width:${p.p}%"></i></div>` : ""}</div></button>`;
+const CARD = {
+  orig: (p, i) => poster(p, i, "orig"),
+  cont: (p, i) => poster(p, i + 3, "cont"),
+  top: ([n], i) => `<button class="card top" data-k="top" data-i="${i}"><span class="n">${i + 1}</span><span class="b">${e(n)}</span></button>`,
+  edu: (p, i) => `<button class="card ep" data-k="edu" data-i="${i}"><div class="mt">${e(p.mt)}</div><h3>${e(p.t)}</h3><p>${e(p.d)}</p></button>`,
+  list: ([t, u, s], i) => `<a class="card ep" ${href(u)}><div class="mt">${e(s)}</div><h3>${e(t)} &#8599;</h3></a>`
+};
+let prof = null;
+function build() {
+  $("#rows").innerHTML = prof.o.map(k => `<section class="row" id="r-${k}"><h2>${e(TITLES[k])}</h2><div class="rw"><button class="arr l" aria-label="Scroll left">&#8249;</button><div class="rail">${D[k].map(CARD[k]).join("")}</div><button class="arr r" aria-label="Scroll right">&#8250;</button></div></section>`).join("");
+}
+function modal(o) {
+  $("#md").innerHTML = `<div class="sheet"><div class="mh" style="--g:${o.g || G[0]}"><button class="x" aria-label="Close">&#10005;</button><h2>${e(o.t)}</h2></div><div class="mb"><div>${o.mt ? `<p><b style="color:#46d369">${e(o.mt)}</b></p>` : ""}<p>${e(o.d)}</p>${o.cond ? `<p class="cond">${e(o.cond)}</p>` : ""}${o.notes && o.notes.length ? `<ul>${o.notes.map(n => `<li>${e(n)}</li>`).join("")}</ul>` : ""}</div><div class="side">${o.m && o.m.length ? `<div><small>Measured</small><br>${o.m.map(x => `<span class="pill m">${e(x)}</span>`).join("")}</div>` : ""}${o.stack ? `<div><small>Stack</small><br>${o.stack.map(x => `<span class="pill">${e(x)}</span>`).join("")}</div>` : ""}${o.links ? `<div class="lk">${o.links.map(([t, u]) => `<a class="btn w" ${href(u)}>${e(t)} &#8599;</a>`).join("")}</div>` : ""}</div></div></div>`;
+  $("#md").classList.add("on"); document.body.style.overflow = "hidden"; $("#md .x").focus();
+}
+function closeModal() { $("#md").classList.remove("on"); document.body.style.overflow = ""; }
+function resume() {
+  modal({t:"Resume", g:G[0], mt:"Rishabh Jha · Backend & ML Systems Engineer", d:"Backend and ML-systems engineer (B.Tech CSE, 2028) building low-latency, observable services in Go, Rust, Python and C++. Completed Striver's SDE Sheet and solved 200+ LeetCode problems. Seeking a Summer 2027 Software Development Engineer / Technology internship.",
+    notes:["Vigil: Rust time-series engine, 1.50M points/s, online anomaly detection (F1 0.985 vs 0.74).","TraceBack: incident investigator on a durable PostgreSQL job queue, 81.62 req/s on a 3-service run.","Sentinel: Go gateway with fail-open ML scoring, p95 15.19 ms, 99.17% of a bot flood rejected.","B.Tech CSE, ADGIPS (GGSIPU), expected 2028, CGPA 8.0/10."],
+    m:["Go","Rust","Python","C++"], stack:["PostgreSQL","Redis","Docker","Terraform","AWS","Prometheus","Grafana","k6"], links:[["Download PDF","Rishabh_Jha_Resume.pdf"],["GitHub","https://github.com/Rishabh2815"]]});
+}
+function pick(name) {
+  prof = PROF[name]; $("#me").style.background = prof.c; $("#me").textContent = name[0]; $("#gr").textContent = prof.g;
+  build(); $("#who").classList.add("off"); window.scrollTo(0, 0);
+}
+$("#pf").innerHTML = Object.entries(PROF).map(([n, p]) => `<button class="prof" data-n="${e(n)}"><i style="background:${p.c}">${e(n[0])}</i>${e(n)}</button>`).join("");
+$("#pf").addEventListener("click", ev => { const b = ev.target.closest(".prof"); if (b) pick(b.dataset.n); });
+$("#me").addEventListener("click", () => $("#who").classList.remove("off"));
+$("#play").addEventListener("click", resume);
+$("#info").addEventListener("click", () => modal(Object.assign({}, D.orig[0], {g: G[0]})));
+$("#rows").addEventListener("click", ev => {
+  const a = ev.target.closest(".arr");
+  if (a) { const r = a.parentElement.querySelector(".rail"); r.scrollBy({left: (a.classList.contains("l") ? -1 : 1) * r.clientWidth * .85, behavior: "smooth"}); return; }
+  const c = ev.target.closest(".card[data-k]"); if (!c) return;
+  const k = c.dataset.k, i = +c.dataset.i, it = D[k][i];
+  if (k === "top") modal({t: it[0], g: G[i % G.length], mt: "Where it shows up", d: it[1]});
+  else if (k === "edu") modal({t: it.t, g: G[(i + 2) % G.length], mt: it.mt, d: it.d});
+  else modal(Object.assign({}, it, {g: G[(k === "cont" ? i + 3 : i) % G.length]}));
+});
+$("#md").addEventListener("click", ev => { if (ev.target.id === "md" || ev.target.closest(".x")) closeModal(); });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") closeModal(); });
+addEventListener("scroll", () => $("#nv").classList.toggle("solid", scrollY > 60), {passive: true});
+</script>
+</body>
+</html>
